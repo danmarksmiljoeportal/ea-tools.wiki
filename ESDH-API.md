@@ -21,6 +21,8 @@ The following claims are necessary, to authenticate and authorize with the API:
 | vat | The organizational context |
 | role | `miljoe_eatools_esdh` |
 
+The caller only needs to request a token from the IdP using the supplied client id and client credentials.
+
 All claims are managed on the system side when the caller requests a token from the IdP.
 
 # Endpoints
@@ -50,8 +52,9 @@ In general, there are three status code ranges you can expect:
 - `4xx` errors relate to the provided information. E.g. lack of access (roles) or bad data.
 - `5xx` errors are typically internal server errors. Something that causes a transaction to fail.
 
-# Defined Concepts
+Error objects for each request is defined above.
 
+# Defined Concepts
 
 **`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `project`.
 
