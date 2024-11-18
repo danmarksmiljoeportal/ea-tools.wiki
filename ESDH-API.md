@@ -36,6 +36,7 @@ All claims are managed on the system side when the caller requests a token from 
 
 ## Survey Planned Project in a specific geographic location
 
+Call the 
 [![](https://mermaid.ink/img/pako:eNptkk1PwzAMQP9KlCv7YB2M0QPSRJlACDExiQOUg5e4bbS2KalTCU3777itBkilp9rvxYrtHKSyGmUoa_z0WCqMDKQOirgU_IEnW_pih66PK3BklKmgJLEOBNTibhvdD1nUw-hp0wlitXkYStvX25P0aMskN3uqG9V762B8c3PGZULx3KDLoXrByjrqadRjLvAv5jzj8fD0-8fveTY6YW0dt4daaCD4W37c0m0DThRMc1PuBZlcVDoZXPEeuZ1NtBZNBpNOHRRqqUPyPEg5kgW6AozmsR9aM5aUYYGxDPlXYwI-p1iOelQY56xbKbKubo0E8hrj8shl2vVsv0olQ3IeR9JZn2Yy7IyR9BW3dNrnT5ZH_2btb4zacOWn_hF0b-F08q4jP2JuQSOHB0lfVSunpiaWFe_OpG3eu5zTGVFVh9NpiyepoczvJsoW09rojLefNdeL6SJYLCGY4-JqDpfzuVa72fUyCS5mib46nwUgj8fjN2g21AI?type=png)](https://mermaid.live/edit#pako:eNptkk1PwzAMQP9KlCv7YB2M0QPSRJlACDExiQOUg5e4bbS2KalTCU3777itBkilp9rvxYrtHKSyGmUoa_z0WCqMDKQOirgU_IEnW_pih66PK3BklKmgJLEOBNTibhvdD1nUw-hp0wlitXkYStvX25P0aMskN3uqG9V762B8c3PGZULx3KDLoXrByjrqadRjLvAv5jzj8fD0-8fveTY6YW0dt4daaCD4W37c0m0DThRMc1PuBZlcVDoZXPEeuZ1NtBZNBpNOHRRqqUPyPEg5kgW6AozmsR9aM5aUYYGxDPlXYwI-p1iOelQY56xbKbKubo0E8hrj8shl2vVsv0olQ3IeR9JZn2Yy7IyR9BW3dNrnT5ZH_2btb4zacOWn_hF0b-F08q4jP2JuQSOHB0lfVSunpiaWFe_OpG3eu5zTGVFVh9NpiyepoczvJsoW09rojLefNdeL6SJYLCGY4-JqDpfzuVa72fUyCS5mib46nwUgj8fjN2g21AI)
 
 
@@ -59,4 +60,6 @@ In general, there are three status code ranges you can expect:
 **`Survey`** the process of finding overlaps between the supplied geomtry and a list of one or more predefinede layers.
 
 **`Survey Template`** a template for how to perform a `survey` that defines the specific parameters for the `survey` including the list of predefined layers, how much buffer (padding) to add to the supplied geometry, etc.
+
+**`Survey Template Id`** the id of the `survey template` to use to perform the `survey`. The id depends on the `project type`.
 
