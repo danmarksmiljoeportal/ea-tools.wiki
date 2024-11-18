@@ -34,9 +34,10 @@ All claims are managed on the system side when the caller requests a token from 
 
 # Use Cases
 
-## Survey Planned Project in a specific geographic location
+## Survey a Project in a specific geographic location
 
-Call the 
+As a caller I know the `project type` and `geometry` of my `project` and I want to `survey` what the environmental impact of that `project` is, in a specific geographic location.
+
 [![](https://mermaid.ink/img/pako:eNptkk1PwzAMQP9KlCv7YB2M0QPSRJlACDExiQOUg5e4bbS2KalTCU3777itBkilp9rvxYrtHKSyGmUoa_z0WCqMDKQOirgU_IEnW_pih66PK3BklKmgJLEOBNTibhvdD1nUw-hp0wlitXkYStvX25P0aMskN3uqG9V762B8c3PGZULx3KDLoXrByjrqadRjLvAv5jzj8fD0-8fveTY6YW0dt4daaCD4W37c0m0DThRMc1PuBZlcVDoZXPEeuZ1NtBZNBpNOHRRqqUPyPEg5kgW6AozmsR9aM5aUYYGxDPlXYwI-p1iOelQY56xbKbKubo0E8hrj8shl2vVsv0olQ3IeR9JZn2Yy7IyR9BW3dNrnT5ZH_2btb4zacOWn_hF0b-F08q4jP2JuQSOHB0lfVSunpiaWFe_OpG3eu5zTGVFVh9NpiyepoczvJsoW09rojLefNdeL6SJYLCGY4-JqDpfzuVa72fUyCS5mib46nwUgj8fjN2g21AI?type=png)](https://mermaid.live/edit#pako:eNptkk1PwzAMQP9KlCv7YB2M0QPSRJlACDExiQOUg5e4bbS2KalTCU3777itBkilp9rvxYrtHKSyGmUoa_z0WCqMDKQOirgU_IEnW_pih66PK3BklKmgJLEOBNTibhvdD1nUw-hp0wlitXkYStvX25P0aMskN3uqG9V762B8c3PGZULx3KDLoXrByjrqadRjLvAv5jzj8fD0-8fveTY6YW0dt4daaCD4W37c0m0DThRMc1PuBZlcVDoZXPEeuZ1NtBZNBpNOHRRqqUPyPEg5kgW6AozmsR9aM5aUYYGxDPlXYwI-p1iOelQY56xbKbKubo0E8hrj8shl2vVsv0olQ3IeR9JZn2Yy7IyR9BW3dNrnT5ZH_2btb4zacOWn_hF0b-F08q4jP2JuQSOHB0lfVSunpiaWFe_OpG3eu5zTGVFVh9NpiyepoczvJsoW09rojLefNdeL6SJYLCGY4-JqDpfzuVa72fUyCS5mib46nwUgj8fjN2g21AI)
 
 
@@ -50,6 +51,9 @@ In general, there are three status code ranges you can expect:
 - `5xx` errors are typically internal server errors. Something that causes a transaction to fail.
 
 # Defined Concepts
+
+
+**`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `project`.
 
 **`Observation`** the data relating to an overlap between the supplied geometry and an object on a specific layer. Observations are only identified for layers exposed as WFS service, where the data on the layer is described as geometry with describing attributes.
 
