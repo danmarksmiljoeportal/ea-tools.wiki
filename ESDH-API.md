@@ -2,11 +2,11 @@
 
 This API provides capabilities for `surveying` the environmental impacts of a planned `project` within a defined geographical area.
 
-- Perform a `survey` given a specific `project` and `project type`
+- Perform a `survey` of a `project` with a specific `survey template`
 - Get detailed `observations` about what environmental data the planned `project` overlaps
 - Create a PDF report with all detailed findings from the `survey`.
 
-Given a polygon and a specific `project type` the API will perform a `survey` of existing, relevant observations the polygon overlaps and return all the specific observations.
+Given a polygon and a specific `survey template` the API will perform a `survey` of existing, relevant observations the polygon overlaps and return all the specific observations.
 
 # Authentication & Authorization
 
@@ -38,7 +38,7 @@ All claims are managed on the system side when the caller requests a token from 
 
 ## Survey a Project in a specific geographic location
 
-As a caller I know the `project type` and `geometry` of my `project` and I want to `survey` what the environmental impact of that `project` is, in a specific geographic location.
+As a caller I know the `survey template` and `geometry` of my `project` and I want to `survey` what the environmental impact of that `project` is, in a specific geographic location.
 
 [![](https://mermaid.ink/img/pako:eNptkkFPg0AQhf8K2auttVSrctAYsdEYo2kTD4qH6e4Aa4HF3dkm2vS_O4CtJsiJme-9F4aZjZBGoYiEww-PlcRYQ2ahTKqAH_BkKl8u0XZ1DZa01DVUFMzCAFxws4hv-yzuYPzw1AqCq6e7vmjxfL0T3ZsqLfSK3Fp2ulk4vLg44JgoeFyjLaCeY20sdTTuMAf8i7nPeNh3v779-lnRCmbG8nioAgUEf-OHDZ2j8wUBBYWuVr1P29NVAfayZ37nvJ7nFnl0-2PsWb50zZA8_28xECXaErTi7WwaZSIoxxITEfGrwhQ4IxGDDpXaWmOvJBnrGkUKhcOk2nJMs8XFZyVFRNbjQFjjs1xErWIgfM2T79a-7_KGXoz5rVFpTn7obqU9mZ3zpiV7YWFAIZcbQZ91I860IxZLXrHOmr63BbdzotpFo1GDDzNNuV8eSlOOnFY5H0m-Pp-OpuH0DMIJTk8ncDKZKLkcn5-l4fE4VadH4xDEdrv9Bv3l36U?type=png)](https://mermaid.live/edit#pako:eNptkkFPg0AQhf8K2auttVSrctAYsdEYo2kTD4qH6e4Aa4HF3dkm2vS_O4CtJsiJme-9F4aZjZBGoYiEww-PlcRYQ2ahTKqAH_BkKl8u0XZ1DZa01DVUFMzCAFxws4hv-yzuYPzw1AqCq6e7vmjxfL0T3ZsqLfSK3Fp2ulk4vLg44JgoeFyjLaCeY20sdTTuMAf8i7nPeNh3v779-lnRCmbG8nioAgUEf-OHDZ2j8wUBBYWuVr1P29NVAfayZ37nvJ7nFnl0-2PsWb50zZA8_28xECXaErTi7WwaZSIoxxITEfGrwhQ4IxGDDpXaWmOvJBnrGkUKhcOk2nJMs8XFZyVFRNbjQFjjs1xErWIgfM2T79a-7_KGXoz5rVFpTn7obqU9mZ3zpiV7YWFAIZcbQZ91I860IxZLXrHOmr63BbdzotpFo1GDDzNNuV8eSlOOnFY5H0m-Pp-OpuH0DMIJTk8ncDKZKLkcn5-l4fE4VadH4xDEdrv9Bv3l36U)
 
@@ -62,11 +62,9 @@ Error objects for each request is defined above.
 
 **`Project`** the planned activity that should be `surveyed` for it's environmental impact.
 
-**`Project Type`** defines the `project` and is used to define which list of layers a survey should be performed with. The type typically describes a specific construction project, such as solar farm, wind, , etc.
-
 **`Survey`** the process of finding overlaps between the supplied geomtry and a list of one or more predefinede layers.
 
 **`Survey Template`** a template for how to perform a `survey` that defines the specific parameters for the `survey` including the list of predefined layers, how much buffer (padding) to add to the supplied geometry, etc.
 
-**`Survey Template Id`** the id of the `survey template` to use to perform the `survey`. The id depends on the `project type`.
+**`Survey Template Id`** the id of the `survey template` to use to perform the `survey`. The id depends on the specific `project`.
 
