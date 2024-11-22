@@ -51,8 +51,6 @@ In general, there are three status code ranges you can expect:
 - `4xx` errors relate to the provided information. E.g. lack of access (roles) or bad data.
 - `5xx` errors are typically internal server errors. Something that causes a transaction to fail.
 
-Error objects for each request is defined above.
-
 # Defined Concepts
 
 **`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `survey`.
@@ -94,15 +92,15 @@ It also includes an image (PNG or JPG file) that illustrates how the dataset's g
       {
          "datasetId": "<id from datacatalogue>",   // The dataset Id used in the datacatalogue.
          "buffer": "[int]",                      // The override buffer value if applied.
-         "objectDefinition": [                   // Attribute details of feature which get from GeoServer in the layer.
+         "observationDefinition": [                   // Attribute details of feature which get from GeoServer in the layer.
             {
                "attributeName": "<string>",
                "attributeFriendlyName": "<string>"
             }
          ],
-         "objectCount": "[int]",                 // Number of objects within the analysis area.
-         "objects": [{ ... }],                   // Overlap objects with attributes, ordered as specified in `objectDefinition`.
-         "closestObjectDistanceInMeter": "[int]", // Distance to the closest object if no overlaps are found; otherwise `null`. Only execute when setup in dataset of survey template
+         "observationCount": "[int]",                 // Number of observations within the analysis area.
+         "observations": [{ ... }],                   // Overlap observations with attributes, ordered as specified in `observationDefinition`.
+         "closestObservationDistanceInMeter": "[int]", // Distance to the closest observation if no overlaps are found; otherwise `null`. Only execute when setup in dataset of survey template
          "mapImageFile": "[image]",              // GUID for the map image of the layer.
          "wmsErrorMessage": "<string>",          // Error from WMS service, if any.
          "wfsErrorMessage": "<string>"           // Error from WFS service, if any.
@@ -125,13 +123,13 @@ It also includes an image (PNG or JPG file) that illustrates how the dataset's g
 3. Override Buffer
    - If an override buffer value is applied (e.g., from request configuration), it is displayed in the buffer field of each layer.
 
-4. Object Definitions
+4. Observation Definitions
    - Includes attribute metadata (attributeName and attributeFriendlyName) as defined by the datacatalogue.
    - Adheres to proposed display order and visibility rules, if specified by the datacatalogue.
 
-5. Objects and Closest Features
-   - If objectCount is 0, the system performs a distance analysis to find the closest object.
-   - The closest object is extracted and placed in the objects array. If no distance analysis is performed, the value is null. Only execute when setup in dataset of survey template
+5. Observations and Closest Features
+   - If observationCount is 0, the system performs a distance analysis to find the closest observation.
+   - The closest observation is extracted and placed in the observations array. If no distance analysis is performed, the value is null. Only execute when setup in dataset of survey template
 
 6. Map Images
    - Map images are GUID-named and included in the ZIP package. The relevant image GUID is referenced in mapImageFile.
@@ -145,4 +143,3 @@ It also includes an image (PNG or JPG file) that illustrates how the dataset's g
 ## PDF file
 A PDF file containing a complete overlap result, including an image that illustrates how the dataset's geometry overlaps with the main geometry.
 - Sample: [Sample.pdf](https://github.com/danmarksmiljoeportal/ea-tools/blob/master/12-OverlapSurvey-EN-a541a41d-168a-4efa-bb40-e79424abc339.pdf)
-
