@@ -60,15 +60,11 @@ Error objects for each request is defined above.
 
 **`Observation`** the data relating to an overlap between the supplied geometry and an object on a specific layer. Observations are only identified for layers exposed as WFS service, where the data on the layer is described as geometry with describing attributes.
 
-**`Project`** the planned activity that should be `surveyed` for it's environmental impact.
-
-**`Project Type`** defines the `project` and is used to define which list of layers a survey should be performed with. The type typically describes a specific construction project, such as solar farm, wind, , etc.
-
-**`Survey`** the process of finding overlaps between the supplied geomtry and a list of one or more predefinede layers.
+**`Survey`** the process of finding overlaps between the supplied geometry and a list of one or more predefinede layers.
 
 **`Survey Template`** a template for how to perform a `survey` that defines the specific parameters for the `survey` including the list of predefined layers, how much buffer (padding) to add to the supplied geometry, etc.
 
-**`Survey Template Id`** the id of the `survey template` to use to perform the `survey`. The id depends on the `project type`.
+**`Survey Template Id`** the id of the `survey template` to use to perform the `survey`.
 
 # Overlap report output
 ## Response of API
