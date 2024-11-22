@@ -96,6 +96,7 @@ It also includes an image (PNG or JPG file) that illustrates how the dataset's g
             {
                "attributeName": "<string>",
                "attributeFriendlyName": "<string>"
+               "attributeDataType": "<string>"
             }
          ],
          "observationCount": "[int]",                 // Number of observations within the analysis area.
