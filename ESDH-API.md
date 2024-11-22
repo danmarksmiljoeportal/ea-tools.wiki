@@ -1,12 +1,12 @@
 # Overview
 
-This API provides capabilities for `surveying` the environmental impacts of a planned `project` within a defined geographical area.
+This API provides capabilities for `surveying` the environmental impacts of a planned `survey` within a defined geographical area.
 
-- Perform a `survey` given a specific `project` and `project type`
-- Get detailed `observations` about what environmental data the planned `project` overlaps
+- Perform a `survey` using a specific `survey template`
+- Get detailed `observations` about what environmental data the planned `survey` overlaps
 - Create a PDF report with all detailed findings from the `survey`.
 
-Given a polygon and a specific `project type` the API will perform a `survey` of existing, relevant observations the polygon overlaps and return all the specific observations.
+Given a polygon and a specific `survey template` the API will perform a `survey` of existing, relevant observations the polygon overlaps and return all the specific observations.
 
 # Authentication & Authorization
 
@@ -36,12 +36,11 @@ All claims are managed on the system side when the caller requests a token from 
 
 # Use Cases
 
-## Survey a Project in a specific geographic location
+## Survey a Survey in a specific geographic location
 
-As a caller I know the `project type` and `geometry` of my `project` and I want to `survey` what the environmental impact of that `project` is, in a specific geographic location.
+As a caller I know the `survey template` and `geometry` of my `survey` and I want to `survey` what the environmental impact of that `survey` is, in a specific geographic location.
 
 [![](https://mermaid.ink/img/pako:eNptkkFPg0AQhf8K2auttVSrctAYsdEYo2kTD4qH6e4Aa4HF3dkm2vS_O4CtJsiJme-9F4aZjZBGoYiEww-PlcRYQ2ahTKqAH_BkKl8u0XZ1DZa01DVUFMzCAFxws4hv-yzuYPzw1AqCq6e7vmjxfL0T3ZsqLfSK3Fp2ulk4vLg44JgoeFyjLaCeY20sdTTuMAf8i7nPeNh3v779-lnRCmbG8nioAgUEf-OHDZ2j8wUBBYWuVr1P29NVAfayZ37nvJ7nFnl0-2PsWb50zZA8_28xECXaErTi7WwaZSIoxxITEfGrwhQ4IxGDDpXaWmOvJBnrGkUKhcOk2nJMs8XFZyVFRNbjQFjjs1xErWIgfM2T79a-7_KGXoz5rVFpTn7obqU9mZ3zpiV7YWFAIZcbQZ91I860IxZLXrHOmr63BbdzotpFo1GDDzNNuV8eSlOOnFY5H0m-Pp-OpuH0DMIJTk8ncDKZKLkcn5-l4fE4VadH4xDEdrv9Bv3l36U?type=png)](https://mermaid.live/edit#pako:eNptkkFPg0AQhf8K2auttVSrctAYsdEYo2kTD4qH6e4Aa4HF3dkm2vS_O4CtJsiJme-9F4aZjZBGoYiEww-PlcRYQ2ahTKqAH_BkKl8u0XZ1DZa01DVUFMzCAFxws4hv-yzuYPzw1AqCq6e7vmjxfL0T3ZsqLfSK3Fp2ulk4vLg44JgoeFyjLaCeY20sdTTuMAf8i7nPeNh3v779-lnRCmbG8nioAgUEf-OHDZ2j8wUBBYWuVr1P29NVAfayZ37nvJ7nFnl0-2PsWb50zZA8_28xECXaErTi7WwaZSIoxxITEfGrwhQ4IxGDDpXaWmOvJBnrGkUKhcOk2nJMs8XFZyVFRNbjQFjjs1xErWIgfM2T79a-7_KGXoz5rVFpTn7obqU9mZ3zpiV7YWFAIZcbQZ91I860IxZLXrHOmr63BbdzotpFo1GDDzNNuV8eSlOOnFY5H0m-Pp-OpuH0DMIJTk8ncDKZKLkcn5-l4fE4VadH4xDEdrv9Bv3l36U)
-
 
 # Errors 
 
@@ -56,11 +55,11 @@ Error objects for each request is defined above.
 
 # Defined Concepts
 
-**`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `project`.
+**`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `survey`.
 
 **`Observation`** the data relating to an overlap between the supplied geometry and an object on a specific layer. Observations are only identified for layers exposed as WFS service, where the data on the layer is described as geometry with describing attributes.
 
-**`Survey`** the process of finding overlaps between the supplied geometry and a list of one or more predefinede layers.
+**`Survey`** the process of finding overlaps between the supplied geometry and a list of one or more predefinede layers as defined by the `survey template` being used.
 
 **`Survey Template`** a template for how to perform a `survey` that defines the specific parameters for the `survey` including the list of predefined layers, how much buffer (padding) to add to the supplied geometry, etc.
 
