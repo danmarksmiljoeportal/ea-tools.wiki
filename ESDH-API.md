@@ -64,6 +64,9 @@ In general, there are three status code ranges you can expect:
 **`Survey Template Id`** the id of the `survey template` to use to perform the `survey`.
 
 # Overlap report output
+## Request of API
+Endpoint: https//b0907-<env>-publicanalyze-app.azurewebsites.net/Survey/Template/overlap-report/{id}/get-output
+- {id}: A reference to the request that was made. 
 ## Response of API
 - We return a JSON object containing `outputFormat` and `downloadUrl`, which provides a URL for downloading:
   - A ZIP file that includes JSON data, overlap image and a PDF file when the report's outputFormat is set to ReportAndData.
