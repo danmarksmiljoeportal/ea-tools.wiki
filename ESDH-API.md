@@ -54,11 +54,13 @@ In general, there are three status code ranges you can expect:
 
 # Defined Concepts
 
+**`Buffer`** padding that is added to a `Geometry` when the `Survey` is performed to ensure that adjacent `Observations` are included in the result of the `survey`.
+
 **`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `survey`.
 
 **`Observation`** the data relating to an overlap between the supplied geometry and an object on a specific layer. Observations are only identified for layers exposed as WFS service, where the data on the layer is described as geometry with describing attributes.
 
-**`Survey`** the process of finding overlaps between the supplied geometry and a list of one or more predefinede layers as defined by the `survey template` being used.
+**`Survey`** the process of finding overlaps between the supplied geometry and a list of one or more predefined layers as defined by the `survey template` being used.
 
 **`Survey Template`** a template for how to perform a `survey` that defines the specific parameters for the `survey` including the list of predefined layers, how much buffer (padding) to add to the supplied geometry, etc.
 
