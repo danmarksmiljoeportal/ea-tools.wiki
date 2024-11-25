@@ -3,10 +3,10 @@
 This API provides capabilities for `surveying` the environmental impacts of a planned `survey` within a defined geographical area.
 
 - Perform a `survey` using a specific `survey template`
-- Get detailed `Objects` (observations) about what environmental data the planned `survey` overlaps
+- Get detailed `observations` (objects) about what environmental data the planned `survey` overlaps
 - Create a PDF report with all detailed findings from the `survey`.
 
-Given a `geometry` (polygon) and a specific `survey template` the API will perform a `survey` of existing, relevant `objects` the `geometry` overlaps and return all the specific `objects`.
+Given a `geometry` (polygon) and a specific `survey template` the API will perform a `survey` of existing, relevant `observations` the `geometry` overlaps and return all the specific `observation` (object).
 
 # Authentication & Authorization
 
@@ -54,11 +54,11 @@ In general, there are three status code ranges you can expect:
 
 # Defined Concepts
 
-**`Buffer`** padding that is added to a `Geometry` when the `Survey` is performed to ensure that adjacent `Objects` are included in the result of the `survey`.
+**`Buffer`** padding that is added to a `Geometry` when the `Survey` is performed to ensure that adjacent `observations` are included in the result of the `survey`.
 
 **`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `survey`.
 
-**`Objects`** the data relating to an overlap between the supplied geometry and an object on a specific layer. Objects are only identified for layers exposed as WFS service, where the data on the layer is described as geometry with describing attributes.
+**`Observation`** the data relating to an overlap between the supplied geometry and an `observation` (object) on a specific layer. Observations are only identified for layers exposed as WFS service, where the data on the layer is described as geometry with describing attributes.
 
 **`Survey`** the process of finding overlaps between the supplied geometry and a list of one or more predefined layers as defined by the `survey template` being used.
 
