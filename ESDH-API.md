@@ -108,7 +108,7 @@ It also includes an image (PNG or JPG file) that illustrates how the dataset's g
          "observationCount": "[int]",                 // Number of observations within the analysis area.
          "observations": [{ ... }],                   // Overlap observations with attributes, ordered as specified in `observationDefinition`.
          "closestObservationDistanceInMeter": "[int]", // Distance to the closest observation if no overlaps are found; otherwise `null`. Only execute when setup in dataset of survey template
-         "mapImageFile": "[image]",              // GUID for the map image of the layer.
+         "mapImageFile": "[image]",              // file name for the map image of the layer.
          "wmsErrorMessage": "<string>",          // Error from WMS service, if any.
          "wfsErrorMessage": "<string>"           // Error from WFS service, if any.
       }
