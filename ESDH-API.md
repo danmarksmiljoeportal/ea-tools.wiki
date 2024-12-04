@@ -42,6 +42,24 @@ As a caller I know the `survey template` and `geometry` of my `survey` and I wan
 
 [![](https://mermaid.ink/img/pako:eNplkc1uwjAQhF_F8rWBlKQNkAMVUqDtARXBrcrFxJvEamK7_kFKEe9eOyn0EJ-8883MYfeCC0EBp1jDtwVeQMZIpUibc-QesUZw255ADbMkyrCCScIN2kaIaLQ5Zm9jlg0w2-17A1rv3wfTNpqsVg8Op-jjDKoh8gBSKDPQrMcTTw-gbWNQw_jXwBohJLLcsAYpILQb9f0levgy6utAh1wMMnA6Sr-Cj_qGUfSHyZzjALegWsKo29XFe3Jsamghx6n7UiiJz-JgQC1TSqh1YYTS3lGSRkPOr67G7_TY8QKnRlkIsBK2qnHaOwJsJSXmdoS76pb6KcT_DJS55t1wuf6At-SmJ3djIwgFN16w6aQ3V0wbZy4EL1nldasaJ9fGSJ2GocfTipnanqaFaEPNaO3uWp-XSZhEyYJEMSTzmDzHMS1Os-WijJ5mJZ0_ziKCr9frL7Ryu40?type=png)](https://mermaid.live/edit#pako:eNplkc1uwjAQhF_F8rWBlKQNkAMVUqDtARXBrcrFxJvEamK7_kFKEe9eOyn0EJ-8883MYfeCC0EBp1jDtwVeQMZIpUibc-QesUZw255ADbMkyrCCScIN2kaIaLQ5Zm9jlg0w2-17A1rv3wfTNpqsVg8Op-jjDKoh8gBSKDPQrMcTTw-gbWNQw_jXwBohJLLcsAYpILQb9f0levgy6utAh1wMMnA6Sr-Cj_qGUfSHyZzjALegWsKo29XFe3Jsamghx6n7UiiJz-JgQC1TSqh1YYTS3lGSRkPOr67G7_TY8QKnRlkIsBK2qnHaOwJsJSXmdoS76pb6KcT_DJS55t1wuf6At-SmJ3djIwgFN16w6aQ3V0wbZy4EL1nldasaJ9fGSJ2GocfTipnanqaFaEPNaO3uWp-XSZhEyYJEMSTzmDzHMS1Os-WijJ5mJZ0_ziKCr9frL7Ryu40)
 
+# Project Types and Survey Templates
+
+The following table defines which external identifier to use for a specific `Project Type`. This is the identifier to use in the api call to perform a `survey`.
+
+| Project Type              | Template External Identifier |
+|---------------------------|------------------------------|
+| Kabelanlæg på land        |                              | 
+| Søkabel                   |                              |
+| Luftledning               |                              |
+| Rørledning                |                              |
+| Stationsanlæg (el og gas) |                              |
+| Skovrejsning              |                              |
+| Fældning af skov          |                              |
+| Hydrologiprojekter        |                              |
+| Lavbundsprojekter         |                              |
+| Demontering/nedrivning    |                              |
+| Andet                     |                              |
+
 
 # Errors 
 
@@ -56,9 +74,13 @@ In general, there are three status code ranges you can expect:
 
 **`Buffer`** padding that is added to a `Geometry` when the `Survey` is performed to ensure that adjacent `observations` are included in the result of the `survey`.
 
-**`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `survey`.
+**`Geometry`** a geographically bound polygon defining the geographic area affected by the planned `survey`. `Geometry` is specified as geoJSON in the API.
 
 **`Observation`** the data relating to an overlap between the supplied geometry and an `observation` (object) on a specific layer. Observations are only identified for layers exposed as WFS service, where the data on the layer is described as geometry with describing attributes.
+
+**`Project`** the activity the caller wants to perform a `survey` for.
+
+**`Project Type`** categorizes the `project` the caller wants to perform a `survey` for. This is a predefined list of specific types, and each type maps to a specific `survey template` that is used to perform the `survey` with.
 
 **`Survey`** the process of finding overlaps between the supplied geometry and a list of one or more predefined layers as defined by the `survey template` being used.
 
