@@ -9,6 +9,8 @@ This document provides details about the health check endpoint of the applicatio
 
 - **HTTP Method:** GET  
 - **Route:** `/health`
+- **List Application Service Implement**: 
+  - https://eatools.udv.miljoeportal.dk/publicanalyze
 
 ---
 
