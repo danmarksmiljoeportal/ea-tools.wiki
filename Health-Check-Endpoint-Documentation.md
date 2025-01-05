@@ -1,5 +1,3 @@
-# Health Check Endpoint Documentation
-
 ## Overview
 This document provides details about the health check endpoint of the application. The endpoint verifies the operational status of various system components and provides relevant metrics.
 
