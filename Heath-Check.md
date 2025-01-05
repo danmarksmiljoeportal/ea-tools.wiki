@@ -20,7 +20,7 @@ The endpoint returns a JSON array containing the status of different system comp
 | Field          | Type     | Description                                                  |
 |-----------------|----------|--------------------------------------------------------------|
 | `type`         | `string` | The name of the component being checked (e.g., `Database`).  |
-| `status`       | `string` | The health status of the component (`ok`, `warning`, etc.).  |
+| `status`       | `string` | The health status of the component (`ok`, `warning`, `fail`).  |
 | `responseTime` | `string` | The time taken to check the component (in `hh:mm:ss.fffffff` format). |
 | `description`  | `string` | Additional information about the component's status.         |
 
