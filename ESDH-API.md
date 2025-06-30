@@ -60,6 +60,94 @@ The following table defines which external identifier to use for a specific `Pro
 | Demontering/nedrivning    |                              |
 | Andet                     |                              |
 
+# Public Analyze API – Tilgængelige metoder
+
+## Account
+
+### `GET /account/claims`
+Returnerer claims (roller/identitet) for den aktuelle bruger.
+
+- **Authentication:** Påkrævet
+- **Response:** Liste af brugerens claims (`claimType`, `value`, osv.)
+
+---
+
+## Survey – Opret overlaprapporter
+
+### `POST /survey/template/{id}/create-overlap-report`
+Starter generering af overlaprapport på baggrund af en eksisterende skabelon.
+
+- **Path-param:** `id` (template ID eller externalRef)
+- **Body (JSON):**
+  - `geometry`: WKT-geometri (POLYGON, MULTIPOLYGON, LINESTRING, POINT)
+  - `buffer`: Bufferafstand (meter)
+  - `title`, `comment`, `name`
+  - `outputFormat`: 0–3 (se nedenfor)
+  - `language`: `"da"` eller `"en"`
+- **Response:** Rapport ID (UUID)
+
+---
+
+### `POST /survey/template/{id}/create-overlap-report-with-shape-file`
+Samme som ovenstående, men med shapefil upload (form-data).
+
+- **Form fields:**
+  - `shapeFile`: ZIP eller SHP
+  - `Buffer`, `Title`, `Comment`, `Name`
+  - `OutputFormat`, `Language`
+- **Response:** Rapport ID (UUID)
+
+---
+
+## Survey – Hent status og output
+
+### `GET /survey/template/overlap-report/{id}/get-status`
+Returnerer status for tidligere oprettet rapport.
+
+- **Path-param:** Rapport ID
+- **Statuskoder:**
+  - `0`: Afventer
+  - `1`: I gang
+  - `2`: Klar
+  - `3`: Fejlet
+
+---
+
+### `GET /survey/template/overlap-report/{id}/get-output`
+Henter færdig rapport og returnerer download-URL.
+
+- **Path-param:** Rapport ID
+- **Response:**
+  - `downloadUrl`: Link til ZIP/PDF
+  - `outputFormat`: 0–3
+
+---
+
+## Survey Templates
+
+### `GET /survey/template/get-list`
+Returnerer en pagineret liste over tilgængelige skabeloner.
+
+- **Query-parametre:**
+  - `Skip`, `Take`, `SortField`, `SortOrder`
+
+---
+
+### `GET /survey/template/{id}/get-detail`
+Returnerer detaljer for en enkelt skabelon.
+
+- **Path-param:** Template ID eller externalRef
+- **Response:** Metadata + geometrier + datasæt
+
+---
+
+## Outputformater (`outputFormat`)
+- `0`: **Report** – PDF
+- `1`: **Data** – ZIP med JSON
+- `2`: **ReportAndData** – ZIP med PDF + data
+- `3`: **ShapeFile** – ZIP med shapefiler og overlapresultater
+
+---
 
 # Errors 
 
